@@ -13,15 +13,15 @@ export function Dashboard({ user, boards, catalog, go }) {
 
   return (
     <div className="grid gap-6">
-      <section className={`${card} flex items-center justify-between gap-4`}>
+      <section className={`${card} flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center`}>
         <div>
           <p className="text-sm text-[#9a968c]">@{user.username}</p>
-          <h2 className="text-3xl font-semibold">Welcome back, {user.fullName}</h2>
+          <h2 className="text-2xl font-semibold break-words sm:text-3xl">Welcome back, {user.fullName}</h2>
           <p className="mt-1 text-[#9a968c]">Pick a board, then check that the keycaps and switches fit.</p>
         </div>
         <button type="button" onClick={() => go('builder')} className={btn}>Build a new board</button>
       </section>
-      <ul className="grid grid-cols-3 gap-4">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map(([name, value]) => (
           <li key={name} className={card}>
             <p className="text-sm text-[#9a968c]">{name}</p>
@@ -50,8 +50,8 @@ export function Saved({ boards, catalog, onDelete, go }) {
           const r = evaluate(b, catalog)
           return (
             <li key={b.id} className={card}>
-              <div className="flex items-start justify-between">
-                <h3 className="text-lg font-semibold">{b.name}</h3>
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-lg font-semibold break-words">{b.name}</h3>
                 <button
                   type="button"
                   onClick={() => onDelete(b.id)}
@@ -94,7 +94,7 @@ export function Account({ user, onUpdate, onLogout }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`${card} grid max-w-md gap-4`}>
+    <form onSubmit={handleSubmit} className={`${card} grid w-full max-w-md gap-4`}>
       <h2 className="text-2xl font-semibold">Account</h2>
       <p className="text-sm text-[#9a968c]">{user.email}</p>
       <div>
@@ -112,7 +112,7 @@ export function Account({ user, onUpdate, onLogout }) {
           <option>ISO</option>
         </select>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <button type="submit" className={btn}>Save changes</button>
         <button type="button" onClick={onLogout} className="cursor-pointer text-[#9a968c] underline">Log out</button>
         {saved && <span className="text-sm text-[#a8bca3]">Saved</span>}

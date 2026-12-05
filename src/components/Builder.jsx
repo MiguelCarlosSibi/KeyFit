@@ -46,7 +46,7 @@ export default function Builder({ catalog, onSave }) {
 
   const select = (field, text, list, result) => (
     <div className={card}>
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <label htmlFor={field} className="font-medium">{text}</label>
         <Chip r={result} />
       </div>
@@ -67,7 +67,7 @@ export default function Builder({ catalog, onSave }) {
       <div className="grid content-start gap-4">
         <div className={card}>
           <p className="mb-3 font-medium">1. Pick a base keyboard</p>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {allKeyboards.map((k) => (
               <li key={k.id}>
                 <button
@@ -86,7 +86,7 @@ export default function Builder({ catalog, onSave }) {
           <form onSubmit={addKeyboard} className="mt-4 grid gap-3 border-t border-[#3a3d41] pt-4">
             <p className="text-sm text-[#9a968c]">Not listed? Add any keyboard</p>
             <input name="name" value={spec.name} onChange={handleSpec} placeholder="Keyboard name" className={input} />
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select name="size" value={spec.size} onChange={handleSpec} className={input}>
                {['60%', '65%', '75%', 'TKL'].map((s) => <option key={s}>{s}</option>)}
               </select>
