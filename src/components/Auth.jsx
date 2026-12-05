@@ -4,7 +4,7 @@ import { card, input, btn, label } from '../ui.js'
 const empty = { fullName: '', username: '', email: '', layout: 'ANSI', password: '', confirm: '' }
 
 export default function Auth({ users, onLogin, onSignUp }) {
-  const [signUp, setSignUp] = useState(true)
+  const [signUp, setSignUp] = useState(false)
   const [form, setForm] = useState(empty)
   const [error, setError] = useState('')
 
